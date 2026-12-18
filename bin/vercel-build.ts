@@ -1,4 +1,6 @@
 import { spawnSync } from "node:child_process";
+import { realpathSync } from "node:fs";
+import { pathToFileURL } from "node:url";
 
 type BuildEnvironment = Record<string, string | undefined>;
 
@@ -19,11 +21,12 @@ export function createVercelBuildPlan(env: BuildEnvironment): BuildStep[] {
   }
 
   return [
+    { args: ["run", "verify:deploy"] },
+    buildStep,
     {
       args: ["exec", "prisma", "migrate", "deploy"],
       databaseUrl: env.DATABASE_URL_UNPOOLED,
     },
-    buildStep,
   ];
 }
 
@@ -39,6 +42,6 @@ export function runVercelBuild(env: NodeJS.ProcessEnv = process.env): void {
   }
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (import.meta.url === pathToFileURL(realpathSync(process.argv[1])).href) {
   runVercelBuild();
 }

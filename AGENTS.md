@@ -53,12 +53,12 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 # Linting and Testing Guidelines
 
-- do not fix linting issues yourself use `pnpm lint:fix` to fix them automatically and run it after all code generation
-
 when you see lint/suspicious/noArrayIndexKey, sometimes it is justified to use array index as a key, but think twice before doing it. add a comment disabling check for this line and explaining why it is safe in this case.
 
 always write unit tests for any new code you add or for any code you modify. Use vitest as the testing framework. run the tests using pnpm test.
 
-when you modify prisma schema, generate the new prisma client by running pnpm exec prisma generate.
-
 never start a dev server yourself using pnpm dev, i will always have it started for you in auto-reload mode.
+
+## Shared verification
+
+Use `bin/hooks/setup-worktree.sh` in a fresh worktree. See [verification](bin/hooks/README.md) for the shared Git, Codex and Claude checks. Use `bin/hooks/check.sh --changed` for feedback and `--fast` before pushing. Fix failures without bypassing hooks. Review sensitive changes independently with the other agent using `bin/hooks/review.sh BASE`.

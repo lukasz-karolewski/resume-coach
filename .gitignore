@@ -46,3 +46,6 @@ generated/
 /playwright/.auth/
 prisma/*.db*
 .env*
+
+# Personal skill installations can resolve outside the build root.
+/.agents/skills/para-memory-files

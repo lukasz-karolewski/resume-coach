@@ -101,7 +101,8 @@
     "test:mcp-oauth": "tsx --conditions=react-server bin/dev/mcp-oauth-e2e.mts",
     "test:ui": "vitest --ui",
     "test:watch": "vitest --watch",
-    "vercel-build": "tsx bin/vercel-build.ts"
+    "vercel-build": "tsx bin/vercel-build.ts",
+    "verify:deploy": "bin/hooks/check.sh --deploy"
   },
   "type": "module",
   "version": "0.1.0"

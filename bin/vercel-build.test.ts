@@ -13,7 +13,7 @@ describe("createVercelBuildPlan", () => {
     expect(packageJson.scripts["vercel-build"]).toBe("tsx bin/vercel-build.ts");
   });
 
-  it("deploys migrations with the unpooled database before a production build", () => {
+  it("verifies and builds before applying production migrations", () => {
     expect(
       createVercelBuildPlan({
         DATABASE_URL: "postgresql://pooled.example/resume_coach",
@@ -21,11 +21,12 @@ describe("createVercelBuildPlan", () => {
         VERCEL_ENV: "production",
       }),
     ).toEqual([
+      { args: ["run", "verify:deploy"] },
+      { args: ["run", "build"] },
       {
         args: ["exec", "prisma", "migrate", "deploy"],
         databaseUrl: "postgresql://direct.example/resume_coach",
       },
-      { args: ["run", "build"] },
     ]);
   });
 
