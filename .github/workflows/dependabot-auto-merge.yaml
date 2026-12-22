@@ -31,7 +31,9 @@ jobs:
         continue-on-error: true
         env:
           PR_URL: ${{ github.event.pull_request.html_url }}
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # Merges made with GITHUB_TOKEN do not start push workflows, so the checks
+          # Vercel waits for would never run on the merge commit.
+          GH_TOKEN: ${{ secrets.DEPENDABOT_MERGE_TOKEN || secrets.GITHUB_TOKEN }}
         run: gh pr merge --auto --squash "$PR_URL"
 
       - name: Assign PR for manual review
