@@ -5,15 +5,15 @@ import { siteConfig } from "~/app/site-config";
 export const metadata: Metadata = {
   ...pageMetadata({
     description:
-      "Create a Resume Coach account to log your accomplishments, track job applications, and generate tailored resumes from your real work.",
+      "Create a Resume Coach account to log the work you do, track job applications and get resumes tailored from what you actually did.",
     path: "/signup",
-    title: `Create Account | ${siteConfig.name}`,
+    title: `Create account | ${siteConfig.name}`,
   }),
   robots: {
     follow: false,
     index: false,
   },
-  title: "Create Account",
+  title: "Create account",
 };
 
 export default function SignUpLayout({

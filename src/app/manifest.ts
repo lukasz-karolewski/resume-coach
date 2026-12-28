@@ -4,7 +4,7 @@ import { siteConfig } from "~/app/site-config";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    background_color: siteConfig.themeColor,
+    background_color: siteConfig.brandThemeColor,
     description: siteConfig.description,
     display: "standalone",
     icons: [
@@ -25,6 +25,6 @@ export default function manifest(): MetadataRoute.Manifest {
     name: siteConfig.name,
     short_name: siteConfig.name,
     start_url: "/",
-    theme_color: siteConfig.themeColor,
+    theme_color: siteConfig.brandThemeColor,
   };
 }

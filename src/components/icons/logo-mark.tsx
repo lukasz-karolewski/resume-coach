@@ -3,7 +3,7 @@ import type { SVGProps } from "react";
 /**
  * The product mark: an R standing on a caret, the mark an editor makes to say
  * "add this here". The bowl follows the text color; the caret stays red.
- * `assets/icon/caret/` holds the same shapes on a tile for the app icons.
+ * `assets/icon/` holds the same shapes on a tile for the app icons.
  */
 export function LogoMark(props: SVGProps<SVGSVGElement>) {
   return (

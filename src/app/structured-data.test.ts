@@ -14,6 +14,7 @@ describe("structured data", () => {
     const graph = landingPageJsonLd["@graph"];
 
     expect(graph.map((node) => node["@type"])).toEqual([
+      "Organization",
       "WebSite",
       "WebApplication",
     ]);

@@ -5,15 +5,15 @@ import { siteConfig } from "~/app/site-config";
 export const metadata: Metadata = {
   ...pageMetadata({
     description:
-      "Sign in to Resume Coach to update your accomplishment log, track job applications, and generate tailored resumes.",
+      "Sign in to Resume Coach to add to your log, track job applications and mark up your resume for the next role.",
     path: "/login",
-    title: `Sign In | ${siteConfig.name}`,
+    title: `Sign in | ${siteConfig.name}`,
   }),
   robots: {
     follow: false,
     index: false,
   },
-  title: "Sign In",
+  title: "Sign in",
 };
 
 export default function LoginLayout({

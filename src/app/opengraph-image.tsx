@@ -76,7 +76,9 @@ export default async function Image() {
           />
           <div>than your resume says.</div>
         </div>
-        <div style={{ fontSize: 32 }}>{siteConfig.tagline}</div>
+        <div style={{ fontSize: 32 }}>
+          The resume coach that never makes anything up.
+        </div>
       </div>
     </div>,
     {

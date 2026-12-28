@@ -1,7 +1,6 @@
-import { existsSync } from "node:fs";
-import { join } from "node:path";
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { listIconVariants, planIconOutputs } from "./generate-icons";
+import { planIconOutputs } from "./generate-icons";
 
 describe("generate-icons", () => {
   it("is wired to a package script", async () => {
@@ -10,12 +9,10 @@ describe("generate-icons", () => {
     expect(packageJson.scripts.icons).toBe("tsx bin/generate-icons.ts");
   });
 
-  it("has both source svgs for every variant", () => {
-    for (const variant of listIconVariants()) {
-      for (const source of ["icon.svg", "maskable.svg"]) {
-        expect(existsSync(join("assets/icon", variant, source))).toBe(true);
-      }
-    }
+  it("keeps the favicon in step with its source svg", () => {
+    expect(readFileSync("src/app/icon.svg", "utf8")).toBe(
+      readFileSync("assets/icon/icon.svg", "utf8"),
+    );
   });
 
   it("writes manifest icons to public and the apple icon to the app dir", () => {

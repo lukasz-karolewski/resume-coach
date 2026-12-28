@@ -21,7 +21,7 @@ export function SignIn({
       }}
       {...props}
     >
-      Sign In
+      Sign in
     </Button>
   );
 }

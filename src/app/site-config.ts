@@ -1,11 +1,14 @@
 const siteConfig = {
-  /** Browser chrome on the public pages; matches `.brand-theme`'s background. */
+  /**
+   * Browser chrome on the public pages and the installed app's splash screen;
+   * matches `.brand-theme`'s background.
+   */
   brandThemeColor: "#bfcbd6",
   description:
-    "Log your accomplishments as they happen. When the right role comes along, get a tailored resume built only from work you actually did.",
+    "Keep a log of what you actually did. When a job comes up, the coach marks up your resume from it, and never writes in anything you didn’t do.",
   name: "Resume Coach",
-  tagline: "Log your wins. Get tailored resumes. Nothing made up.",
-  /** Browser chrome and PWA splash color; matches the light page background. */
+  tagline: "Your work is better than your resume says",
+  /** Browser chrome in the signed-in app; matches its light page background. */
   themeColor: "#f8fafc",
   titleTemplate: "%s | Resume Coach",
   url: "https://resume-coach-iota.vercel.app",

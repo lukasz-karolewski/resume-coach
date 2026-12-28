@@ -1,10 +1,13 @@
+import { existsSync } from "node:fs";
 import {
   CLIENT_CAPABILITIES_META_KEY,
   CLIENT_INFO_META_KEY,
   PROTOCOL_VERSION_META_KEY,
+  SERVER_INFO_META_KEY,
 } from "@modelcontextprotocol/server";
 import { beforeEach, describe, expect, test, vi } from "vitest";
 import { z } from "zod";
+import { siteConfig } from "~/app/site-config";
 import * as route from "./route";
 
 const { POST } = route;
@@ -129,6 +132,18 @@ describe("MCP route", () => {
     expect(response.headers.get("WWW-Authenticate")).toContain(
       "/.well-known/oauth-protected-resource/api/mcp",
     );
+  });
+
+  test("introduces itself with the app's name and an icon that exists", async () => {
+    const response = await POST(mcpRequest("server/discover"));
+    const { result } = await readMcpResponse(response);
+    const serverInfo = result._meta[SERVER_INFO_META_KEY];
+
+    expect(serverInfo.title).toBe(siteConfig.name);
+    expect(serverInfo.icons.length).toBeGreaterThan(0);
+    for (const { src } of serverInfo.icons) {
+      expect(existsSync(`public${new URL(src).pathname}`)).toBe(true);
+    }
   });
 
   test("includes the requested objective in the resume editing prompt", async () => {
