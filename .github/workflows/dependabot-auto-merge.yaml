@@ -2,7 +2,13 @@ name: Dependabot auto-merge
 
 on: pull_request
 
+# A new push restarts the tests, so stop waiting for the previous commit's.
+concurrency:
+  group: dependabot-auto-merge-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
 permissions:
+  checks: read
   contents: write
   issues: write
   pull-requests: write
@@ -18,8 +24,31 @@ jobs:
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Approve PR
+      - name: Wait for tests on patch and minor updates
+        id: tests
         if: steps.metadata.outputs.update-type == 'version-update:semver-patch' || steps.metadata.outputs.update-type == 'version-update:semver-minor'
+        continue-on-error: true
+        timeout-minutes: 65
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          # Job names in verify.yml and playwright.yml.
+          REQUIRED_CHECKS: verify test
+        run: |
+          for check in $REQUIRED_CHECKS; do
+            conclusion=pending
+            while [ "$conclusion" = pending ]; do
+              # A failed request counts as pending, so a brief API error is retried.
+              conclusion=$(gh api "repos/$GITHUB_REPOSITORY/commits/$HEAD_SHA/check-runs?check_name=$check&app_id=15368" \
+                --jq '.check_runs[0].conclusion // "pending"') || conclusion=pending
+              if [ "$conclusion" = pending ]; then sleep 20; fi
+            done
+            echo "$check: $conclusion"
+            if [ "$conclusion" != success ]; then exit 1; fi
+          done
+
+      - name: Approve PR
+        if: steps.tests.outcome == 'success'
         env:
           PR_URL: ${{ github.event.pull_request.html_url }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -27,15 +56,18 @@ jobs:
 
       - name: Enable auto-merge for patch and minor updates
         id: auto_merge
-        if: steps.metadata.outputs.update-type == 'version-update:semver-patch' || steps.metadata.outputs.update-type == 'version-update:semver-minor'
+        if: steps.tests.outcome == 'success'
         continue-on-error: true
         env:
           PR_URL: ${{ github.event.pull_request.html_url }}
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: gh pr merge --auto --squash "$PR_URL"
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          # Merges made with GITHUB_TOKEN do not start push workflows, so the checks
+          # Vercel waits for would never run on the merge commit.
+          GH_TOKEN: ${{ secrets.DEPENDABOT_MERGE_TOKEN || secrets.GITHUB_TOKEN }}
+        run: gh pr merge --auto --squash --match-head-commit "$HEAD_SHA" "$PR_URL"
 
       - name: Assign PR for manual review
-        if: steps.metadata.outputs.update-type != 'version-update:semver-patch' && steps.metadata.outputs.update-type != 'version-update:semver-minor' || steps.auto_merge.outcome == 'failure'
+        if: steps.metadata.outputs.update-type != 'version-update:semver-patch' && steps.metadata.outputs.update-type != 'version-update:semver-minor' || steps.tests.outcome == 'failure' || steps.auto_merge.outcome == 'failure'
         env:
           PR_URL: ${{ github.event.pull_request.html_url }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
