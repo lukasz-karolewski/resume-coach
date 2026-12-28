@@ -1,7 +1,7 @@
 import { headers } from "next/headers";
 import { auth } from "~/auth";
+import { AuthError } from "~/components/auth/auth-form";
 import { AuthScreen } from "~/components/auth/auth-screen";
-import { Alert, AlertDescription } from "~/components/ui/alert";
 import { describeScope } from "~/server/lib/oauth";
 import { ConsentForm } from "./consent-form";
 
@@ -28,9 +28,7 @@ export default async function OAuthConsentPage({
         layout="focused"
         title="Invalid authorization request"
       >
-        <Alert variant="destructive">
-          <AlertDescription>A client identifier is required.</AlertDescription>
-        </Alert>
+        <AuthError message="A client identifier is required." />
       </AuthScreen>
     );
   }
@@ -48,16 +46,16 @@ export default async function OAuthConsentPage({
       layout="focused"
       title="Allow access?"
     >
-      <div className="space-y-3">
-        <p className="text-sm font-medium">Requested access</p>
-        <ul className="divide-y rounded-lg border">
+      <div className="mb-6 space-y-3">
+        <p className="text-[1.0625rem] font-bold">Requested access</p>
+        <ul className="divide-y divide-foreground border-y border-foreground">
           {scopes.map((scope) => (
-            <li className="px-3 py-2 text-sm" key={scope}>
+            <li className="py-3 text-lg leading-snug" key={scope}>
               {describeScope(scope)}
             </li>
           ))}
         </ul>
-        <p className="text-sm text-muted-foreground">
+        <p className="text-base text-muted-foreground">
           The client can use Resume Coach tools on your behalf. It only sees
           data owned by your account.
         </p>

@@ -41,7 +41,9 @@ describe("SignUpPage", () => {
     const nameInput = screen.getByLabelText(/name/i);
     const emailInput = screen.getByLabelText(/email/i);
     const passwordInput = screen.getByLabelText(/password/i);
-    const submitButton = screen.getByRole("button", { name: /sign up$/i });
+    const submitButton = screen.getByRole("button", {
+      name: /create account$/i,
+    });
 
     fireEvent.change(nameInput, { target: { value: "John Doe" } });
     fireEvent.change(emailInput, { target: { value: "test@example.com" } });
@@ -83,7 +85,9 @@ describe("SignUpPage", () => {
     const nameInput = screen.getByLabelText(/name/i);
     const emailInput = screen.getByLabelText(/email/i);
     const passwordInput = screen.getByLabelText(/password/i);
-    const submitButton = screen.getByRole("button", { name: /sign up$/i });
+    const submitButton = screen.getByRole("button", {
+      name: /create account$/i,
+    });
 
     fireEvent.change(nameInput, { target: { value: "John Doe" } });
     fireEvent.change(emailInput, { target: { value: "existing@example.com" } });
@@ -107,7 +111,9 @@ describe("SignUpPage", () => {
     const nameInput = screen.getByLabelText(/name/i);
     const emailInput = screen.getByLabelText(/email/i);
     const passwordInput = screen.getByLabelText(/password/i);
-    const submitButton = screen.getByRole("button", { name: /sign up$/i });
+    const submitButton = screen.getByRole("button", {
+      name: /create account$/i,
+    });
 
     fireEvent.change(nameInput, { target: { value: "John Doe" } });
     fireEvent.change(emailInput, { target: { value: "test@example.com" } });

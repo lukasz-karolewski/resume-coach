@@ -4,18 +4,23 @@ import { describe, expect, test } from "vitest";
 import { AuthScreen } from "./auth-screen";
 
 describe("AuthScreen", () => {
-  test.each(["focused", "split"] as const)(
-    "%s layout brands the screen with the logo linking home",
-    (layout) => {
+  test.each([
+    ["focused", { description: "Welcome back", layout: "focused" }],
+    ["split", { layout: "split", note: "welcome back" }],
+  ] as const)(
+    "%s layout names the page and links the logo home",
+    (_name, props) => {
       render(
-        <AuthScreen layout={layout} title="Sign in" description="Welcome back">
+        <AuthScreen title="Sign in" {...props}>
           <p>Form</p>
         </AuthScreen>,
       );
 
+      expect(
+        screen.getByRole("heading", { level: 1, name: "Sign in" }),
+      ).toBeInTheDocument();
       const home = screen.getByRole("link", { name: "Resume Coach" });
       expect(home).toHaveAttribute("href", "/");
-      expect(screen.getByText("Resume Coach")).not.toHaveClass("sr-only");
     },
   );
 });

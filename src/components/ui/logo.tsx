@@ -1,7 +1,7 @@
-import Image from "next/image";
 import Link from "next/link";
 
 import { siteConfig } from "~/app/site-config";
+import { LogoMark } from "~/components/icons";
 import { cn } from "~/lib/utils";
 
 type LogoProps = {
@@ -10,24 +10,17 @@ type LogoProps = {
   nameVisibility?: "always" | "responsive";
 };
 
-/** The app icon next to the product name, linking home. */
+/** The product mark next to the product name, linking home. */
 export function Logo({ className, nameVisibility = "responsive" }: LogoProps) {
   return (
     <Link
       href="/"
       className={cn(
-        "inline-flex items-center gap-2 text-lg font-semibold tracking-tight whitespace-nowrap",
+        "inline-flex items-center gap-2.5 font-display text-2xl leading-none font-black tracking-[-0.035em] whitespace-nowrap",
         className,
       )}
     >
-      <Image
-        src="/icon.svg"
-        alt=""
-        width={32}
-        height={32}
-        className="size-8 shrink-0"
-        priority
-      />
+      <LogoMark className="size-9 shrink-0" />
       <span
         className={cn(
           nameVisibility === "responsive" && "sr-only sm:not-sr-only",

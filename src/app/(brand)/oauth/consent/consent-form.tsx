@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { authClient } from "~/auth-client";
-import { Alert, AlertDescription } from "~/components/ui/alert";
+import { AuthError } from "~/components/auth/auth-form";
 import { Button } from "~/components/ui/button";
 
 export function ConsentForm() {
@@ -23,11 +23,7 @@ export function ConsentForm() {
 
   return (
     <div className="space-y-3">
-      {error ? (
-        <Alert variant="destructive">
-          <AlertDescription>{error}</AlertDescription>
-        </Alert>
-      ) : null}
+      {error ? <AuthError message={error} /> : null}
 
       <div className="grid grid-cols-2 gap-3">
         <Button
@@ -35,6 +31,7 @@ export function ConsentForm() {
           disabled={isSubmitting}
           onClick={() => submitDecision(false)}
           variant="outline"
+          className="h-13 border-input bg-card text-[1.0625rem] font-semibold hover:bg-background/25"
         >
           Deny
         </Button>
@@ -42,6 +39,7 @@ export function ConsentForm() {
           type="button"
           disabled={isSubmitting}
           onClick={() => submitDecision(true)}
+          className="h-13 text-[1.0625rem] font-bold"
         >
           {isSubmitting ? "Authorizing..." : "Allow"}
         </Button>

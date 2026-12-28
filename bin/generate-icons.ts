@@ -8,7 +8,7 @@ import {
 } from "../src/app/app-icons";
 
 const ICON_ROOT = "assets/icon";
-const DEFAULT_VARIANT = "spark";
+const DEFAULT_VARIANT = "caret";
 
 type IconOutput = { path: string; size: number; source: AppIconSource };
 

@@ -1,105 +1,84 @@
 import type { ReactNode } from "react";
 
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "~/components/ui/card";
+import { PaperSheet } from "~/components/brand/paper-sheet";
+import { PencilNote } from "~/components/brand/pencil";
 import { Logo } from "~/components/ui/logo";
+import { cn } from "~/lib/utils";
 
-interface AuthScreenProps {
+type AuthScreenProps = {
   children: ReactNode;
-  description: string;
   footer?: ReactNode;
-  layout?: "focused" | "split";
-  secondaryAction?: ReactNode;
   title: string;
-}
+} & (
+  | {
+      /** One centered sheet, for a decision rather than a sign-in. */
+      layout: "focused";
+      description: string;
+    }
+  | {
+      /** Headline on the desk beside the form's sheet. */
+      layout?: "split";
+      /** Said by the coach, in handwriting under the headline. */
+      note: string;
+    }
+);
 
-export function AuthScreen({
-  children,
-  description,
-  footer,
-  layout = "split",
-  secondaryAction,
-  title,
-}: AuthScreenProps) {
-  const card = (
-    <Card className="w-full max-w-md border-border/70 shadow-lg">
-      <CardHeader>
-        <div className="space-y-1">
-          <CardTitle>{title}</CardTitle>
-          <CardDescription>{description}</CardDescription>
-        </div>
-      </CardHeader>
-      <CardContent className="space-y-6">
-        {children}
-        {secondaryAction}
-      </CardContent>
-    </Card>
-  );
-  const cardWithFooter = (
-    <div className="w-full max-w-md space-y-4">
-      {card}
-      {footer ? (
-        <p className="text-center text-sm text-muted-foreground">{footer}</p>
-      ) : null}
-    </div>
-  );
+const headline = "font-display font-black tracking-[-0.045em]";
 
-  if (layout === "focused") {
-    return (
-      <main className="flex min-h-screen items-center justify-center bg-background px-6 py-10">
-        <div className="w-full max-w-md space-y-6">
-          <div className="flex justify-center">
-            <Logo nameVisibility="always" />
-          </div>
-          {cardWithFooter}
-        </div>
-      </main>
-    );
-  }
+export function AuthScreen(props: AuthScreenProps) {
+  const { children, footer, title } = props;
+  const footerText = footer ? (
+    <p className="mt-6 text-[1.0625rem] text-muted-foreground [&_a]:font-bold [&_a]:text-primary [&_a]:underline [&_a]:underline-offset-4">
+      {footer}
+    </p>
+  ) : null;
 
   return (
-    <div className="grid min-h-screen lg:grid-cols-[1.1fr_0.9fr]">
-      <section
-        aria-label="About Resume Coach"
-        className="relative hidden overflow-hidden border-r bg-muted/40 lg:flex"
-      >
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(59,130,246,0.18),transparent_35%),radial-gradient(circle_at_bottom_right,rgba(59,130,246,0.12),transparent_30%)]" />
-        <div className="relative flex max-w-xl flex-col justify-between px-12 py-16">
-          <div className="space-y-6">
-            <div className="space-y-4">
-              <Logo nameVisibility="always" />
-              <h1 className="max-w-lg text-5xl leading-tight font-semibold tracking-tight text-balance">
-                Your accomplishments are the resume. We just help you deploy
-                them.
-              </h1>
-              <p className="max-w-md text-base leading-7 text-muted-foreground">
-                Log your wins as they happen. When the right role appears, get a
-                tailored resume grounded entirely in what you actually did.
-              </p>
-            </div>
-          </div>
+    <div className="flex min-h-dvh flex-col overflow-hidden">
+      <header className="flex h-22 shrink-0 items-center px-5 sm:px-[5.5vw] 2xl:px-20">
+        <Logo nameVisibility="always" />
+      </header>
 
-          <div className="space-y-3">
-            <p className="text-sm font-medium">Built for tech professionals</p>
-            <ul className="space-y-2 text-sm text-muted-foreground">
-              <li>
-                One running log of your accomplishments, organized by role.
-              </li>
-              <li>Tailored resumes built only from work you logged.</li>
-              <li>An AI coach that sharpens wording without inventing any.</li>
-            </ul>
+      {props.layout === "focused" ? (
+        <main className="flex grow items-center justify-center px-5 pb-22">
+          <PaperSheet className="w-full max-w-120 px-6 py-8 sm:px-12 sm:py-11">
+            <h1
+              className={cn(
+                "text-[clamp(2.25rem,3.6vw,3.25rem)] leading-none",
+                headline,
+              )}
+            >
+              {title}
+            </h1>
+            <p className="mt-4 mb-7 text-lg leading-normal text-muted-foreground">
+              {props.description}
+            </p>
+            {children}
+            {footerText}
+          </PaperSheet>
+        </main>
+      ) : (
+        <main className="flex grow flex-col gap-x-18 gap-y-8 px-5 sm:px-[5.5vw] lg:flex-row lg:justify-center 2xl:px-20">
+          <div className="pt-3 lg:max-w-140 lg:flex-1 lg:self-center lg:pb-24">
+            <h1
+              className={cn(
+                "text-[clamp(3.125rem,6.6vw,6rem)] leading-[0.93]",
+                headline,
+              )}
+            >
+              {title}
+            </h1>
+            <PencilNote className="mt-6 origin-left -rotate-3 text-[clamp(2.25rem,3.4vw,3.125rem)] leading-[0.9]">
+              {props.note}
+            </PencilNote>
           </div>
-        </div>
-      </section>
-
-      <section className="flex min-h-screen items-center justify-center bg-background px-6 py-10 lg:px-10">
-        {cardWithFooter}
-      </section>
+          {/* The sheet runs off the bottom of the desk. */}
+          <PaperSheet className="w-full grow px-6 pt-8 pb-12 sm:px-12 sm:pt-12 lg:max-w-125 lg:grow-0">
+            {children}
+            {footerText}
+          </PaperSheet>
+        </main>
+      )}
     </div>
   );
 }

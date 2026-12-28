@@ -7,13 +7,16 @@ vi.mock("next/font/google", () => ({
   Playfair_Display: () => ({
     variable: "--font-serif",
   }),
+  Source_Serif_4: () => ({
+    variable: "--font-source-serif",
+  }),
 }));
 
-import { metadata as loginMetadata } from "./(public)/login/layout";
-import { metadata as signupMetadata } from "./(public)/signup/layout";
+import { metadata as loginMetadata } from "./(brand)/login/layout";
+import { metadata as homeMetadata } from "./(brand)/page";
+import { metadata as signupMetadata } from "./(brand)/signup/layout";
 import { metadata, viewport } from "./layout";
 import manifest from "./manifest";
-import { metadata as homeMetadata } from "./page";
 import robots from "./robots";
 import sitemap from "./sitemap";
 

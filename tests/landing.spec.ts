@@ -8,7 +8,7 @@ test("signup page renders the email signup form", async ({ page }) => {
   await expect(page.getByRole("textbox", { name: "Email" })).toBeVisible();
   await expect(page.getByRole("textbox", { name: "Password" })).toBeVisible();
   await expect(
-    page.getByRole("button", { exact: true, name: "Sign Up" }),
+    page.getByRole("button", { exact: true, name: "Create account" }),
   ).toBeVisible();
 });
 
