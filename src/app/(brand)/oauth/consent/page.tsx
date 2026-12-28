@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { headers } from "next/headers";
 import { auth } from "~/auth";
 import { AuthError } from "~/components/auth/auth-form";
@@ -6,6 +7,11 @@ import { describeScope } from "~/server/lib/oauth";
 import { ConsentForm } from "./consent-form";
 
 type SearchParams = Promise<Record<string, string | string[] | undefined>>;
+
+export const metadata: Metadata = {
+  robots: { follow: false, index: false },
+  title: "Approve access",
+};
 
 export default async function OAuthConsentPage({
   searchParams,

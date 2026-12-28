@@ -7,15 +7,22 @@ vi.mock("next/font/google", () => ({
   Playfair_Display: () => ({
     variable: "--font-serif",
   }),
+  Reenie_Beanie: () => ({
+    variable: "--font-reenie-beanie",
+  }),
+  Source_Sans_3: () => ({
+    variable: "--font-source-sans",
+  }),
   Source_Serif_4: () => ({
     variable: "--font-source-serif",
   }),
 }));
 
+import { viewport as brandViewport } from "./(brand)/layout";
 import { metadata as loginMetadata } from "./(brand)/login/layout";
 import { metadata as homeMetadata } from "./(brand)/page";
 import { metadata as signupMetadata } from "./(brand)/signup/layout";
-import { metadata, viewport } from "./layout";
+import { metadata } from "./layout";
 import manifest from "./manifest";
 import robots from "./robots";
 import sitemap from "./sitemap";
@@ -75,8 +82,8 @@ describe("app metadata", () => {
     expect(absolute?.match(/Resume Coach/g)).toHaveLength(1);
   });
 
-  test("matches the browser theme color to the installed app", () => {
-    expect(viewport.themeColor).toBe(manifest().theme_color);
+  test("opens the installed app in the public pages' browser color", () => {
+    expect(brandViewport.themeColor).toBe(manifest().theme_color);
   });
 
   test.each([

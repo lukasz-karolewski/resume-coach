@@ -132,9 +132,7 @@ export default async function HomePage() {
             </h1>
             <div className="flex flex-[1_1_18.75rem] flex-col items-start gap-6">
               <p className="text-[1.3125rem] leading-normal">
-                Keep a log of what you actually did. When a job comes up, the
-                coach marks up your resume from it, and never writes in anything
-                you didn’t do.
+                {siteConfig.description}
               </p>
               <Link
                 href="/signup"

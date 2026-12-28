@@ -1,5 +1,5 @@
 /**
- * Raster icons rendered from `assets/icon/<variant>/` by `pnpm icons`.
+ * Raster icons rendered from `assets/icon/` by `pnpm icons`.
  * `icon.svg` has its own rounded corners; `maskable.svg` is full-bleed so
  * iOS and Android can apply their own mask without a double border.
  */

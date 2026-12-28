@@ -1,6 +1,8 @@
 import { requireMcpAuth } from "@better-auth/mcp";
 import { createMcpHandler, McpServer } from "@modelcontextprotocol/server";
 import { z } from "zod";
+import { manifestIcons } from "~/app/app-icons";
+import { siteConfig } from "~/app/site-config";
 import { auth } from "~/auth";
 import { resumeIdSchema } from "~/lib/schemas/resume-identifiers";
 import { headlessTools } from "~/server/agent/tools";
@@ -8,8 +10,18 @@ import { db } from "~/server/db";
 import { MCP_OAUTH_SCOPE, MCP_RESOURCE } from "~/server/lib/oauth";
 
 const MCP_SERVER_INFO = {
+  description: siteConfig.description,
+  icons: manifestIcons
+    .filter(({ purpose }) => purpose === "any")
+    .map(({ size, src }) => ({
+      mimeType: "image/png",
+      sizes: [`${size}x${size}`],
+      src: `${siteConfig.url}${src}`,
+    })),
   name: "resume-coach",
+  title: siteConfig.name,
   version: "0.1.0",
+  websiteUrl: siteConfig.url,
 };
 
 type AgentTool = (typeof headlessTools)[number];
