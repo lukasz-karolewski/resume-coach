@@ -2,7 +2,7 @@ import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import clsx from "clsx";
 import type { Metadata, Viewport } from "next";
-import { Noto_Serif, Playfair_Display } from "next/font/google";
+import { Noto_Serif, Playfair_Display, Source_Serif_4 } from "next/font/google";
 import { pageMetadata } from "~/app/seo";
 import { siteConfig } from "~/app/site-config";
 import { Toaster } from "~/components/ui/toast";
@@ -12,6 +12,13 @@ import "./styles.css";
 const playfairDisplay = Playfair_Display({
   subsets: ["latin"],
   variable: "--font-serif",
+});
+
+/** Brand face: the wordmark everywhere, headlines on the public pages. */
+const sourceSerif = Source_Serif_4({
+  axes: ["opsz"],
+  subsets: ["latin"],
+  variable: "--font-source-serif",
 });
 
 const font = Noto_Serif({ subsets: ["latin"] });
@@ -60,7 +67,14 @@ interface RootLayoutProps {
 
 export default async function RootLayout({ children }: RootLayoutProps) {
   return (
-    <html lang="en" className={cn("font-serif", playfairDisplay.variable)}>
+    <html
+      lang="en"
+      className={cn(
+        "font-serif",
+        playfairDisplay.variable,
+        sourceSerif.variable,
+      )}
+    >
       <body className={clsx(font.className, "grid min-h-dvh min-w-96")}>
         {children}
         <Toaster />

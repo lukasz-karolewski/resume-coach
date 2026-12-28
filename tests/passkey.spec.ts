@@ -22,7 +22,7 @@ test("visitors without a passkey get no prompt and can sign in with a password",
 
   await page.getByRole("textbox", { name: "Email" }).fill(email);
   await page.getByLabel("Password").fill(TEST_PASSWORD);
-  await page.getByRole("button", { exact: true, name: "Sign In" }).click();
+  await page.getByRole("button", { exact: true, name: "Sign in" }).click();
 
   await expect(page).toHaveURL(/\/jobs$/, { timeout: 30_000 });
   expect(dialogs).toEqual([]);

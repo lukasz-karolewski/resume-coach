@@ -4,14 +4,11 @@ import { describe, expect, test } from "vitest";
 import { Logo } from "./logo";
 
 describe("Logo", () => {
-  test("links home with the app icon and product name", () => {
+  test("links home under the product name alone", () => {
     render(<Logo />);
 
     const link = screen.getByRole("link", { name: "Resume Coach" });
     expect(link).toHaveAttribute("href", "/");
-    expect(link.querySelector("img")?.getAttribute("src")).toContain(
-      "icon.svg",
-    );
   });
 
   test("keeps the name for screen readers but hides it on phones by default", () => {

@@ -13,6 +13,14 @@ async function expectNoHorizontalScroll(page: Page) {
   expect(scrollWidth).toBeLessThanOrEqual(clientWidth);
 }
 
+test("public pages fit a phone-width viewport", async ({ page }) => {
+  for (const path of ["/", "/login", "/signup"]) {
+    await page.goto(path);
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+    await expectNoHorizontalScroll(page);
+  }
+});
+
 test("signed-in pages fit a phone-width viewport", async ({ page }) => {
   await signUp(page, "Mobile Tester");
 

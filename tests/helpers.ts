@@ -15,7 +15,9 @@ export async function signUp(page: Page, name = "Test User") {
   await page.getByRole("textbox", { name: "Name" }).fill(name);
   await page.getByRole("textbox", { name: "Email" }).fill(email);
   await page.getByRole("textbox", { name: "Password" }).fill(TEST_PASSWORD);
-  await page.getByRole("button", { exact: true, name: "Sign Up" }).click();
+  await page
+    .getByRole("button", { exact: true, name: "Create account" })
+    .click();
   // Landing on an (auth) route proves the session exists; its layout sends
   // anonymous visitors to /. The first visit compiles the route under
   // `next dev`, which can outlast the default 5s expect timeout.

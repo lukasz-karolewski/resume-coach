@@ -18,7 +18,8 @@ This repository is a Next.js 16 App Router application for authenticated resume 
 ### App Router
 
 - `src/app/layout.tsx`: root HTML shell, global styles, font setup, and provider injection
-- `src/app/(public)`: unauthenticated routes such as login and signup
+- `src/app/(brand)`: the public site (landing, login, signup, OAuth consent) in the brand theme
+- `src/app/(public)`: other unauthenticated routes, such as shared resumes
 - `src/app/(auth)`: authenticated app routes such as profile and resume pages
 - `src/app/api/auth/[...all]/route.ts`: Better Auth route handler
 - `src/app/api/trpc/[trpc]/route.ts`: tRPC HTTP transport
@@ -63,7 +64,7 @@ This repository is a Next.js 16 App Router application for authenticated resume 
 Implication:
 
 - Global providers belong in the root layout, not scattered per page.
-- Route groups under `(public)` and `(auth)` should focus on route-specific structure.
+- Route groups under `(brand)`, `(public)` and `(auth)` should focus on route-specific structure.
 
 ### 2. Thin controller / fat service on the server
 

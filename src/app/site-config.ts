@@ -1,4 +1,6 @@
 const siteConfig = {
+  /** Browser chrome on the public pages; matches `.brand-theme`'s background. */
+  brandThemeColor: "#bfcbd6",
   description:
     "Log your accomplishments as they happen. When the right role comes along, get a tailored resume built only from work you actually did.",
   name: "Resume Coach",
